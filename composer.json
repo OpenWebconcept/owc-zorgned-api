@@ -1,0 +1,51 @@
+{
+  "name": "owc/zorgned-api",
+  "description": "PHP implementation of the ZorgNed InkijkAPI/InleesAPI, with an optional WordPress integration.",
+  "license": "EUPL-1.2",
+  "authors": [
+    {
+      "name": "Yard | Digital Agency",
+      "email": "info@yard.nl",
+      "homepage": "https://www.yard.nl"
+    }
+  ],
+  "type": "library",
+  "require": {
+    "php": "^8.1",
+    "monolog/monolog": "^3.0"
+  },
+  "require-dev": {
+    "pestphp/pest": "^2.34",
+    "mockery/mockery": "^1.6",
+    "squizlabs/php_codesniffer": "^3.7"
+  },
+  "autoload": {
+    "psr-4": {
+      "OWC\\Api\\ZorgNed\\": "./src"
+    },
+    "files": [
+      "./helpers.php"
+    ]
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "OWC\\Api\\ZorgNed\\Tests\\": "./tests"
+    }
+  },
+  "suggest": {
+    "cmb2/cmb2": "Adds a settings page in WordPress for configuring the ZorgNed connection"
+  },
+  "scripts": {
+    "test": "vendor/bin/pest",
+    "test:coverage": "XDEBUG_MODE=coverage vendor/bin/pest --coverage",
+    "phpcs": "vendor/bin/phpcs --standard=PSR12 src"
+  },
+  "config": {
+    "sort-packages": true,
+    "allow-plugins": {
+      "pestphp/pest-plugin": true
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
+}
