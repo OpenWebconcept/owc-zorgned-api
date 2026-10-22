@@ -33,7 +33,7 @@ it('maps the _embedded.aanvraag collection into Aanvraag DTOs', function () {
     expect($aanvragen)->toHaveCount(1)
         ->and($aanvragen[0]->identificatie)->toBe('AANVR-1');
 
-    expect($httpClient->calls[0]['url'])->toBe('api/InkijkAPI/v1/aanvragen');
+    expect($httpClient->calls[0]['url'])->toBe('InkijkAPI/v1/aanvragen');
 });
 
 it('returns an empty array when _embedded is absent', function () {

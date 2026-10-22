@@ -8,7 +8,7 @@ use InvalidArgumentException;
 use OWC\Api\ZorgNed\DTO\Regeling;
 
 /**
- * GET /api/InkijkAPI/v1/codelijsten/{codelijst} - used to resolve which
+ * GET {base URL}/InkijkAPI/v1/codelijsten/{codelijst} - used to resolve which
  * "regeling" identificatie represents Wmo for a given tenant, instead of
  * hardcoding it. See CodelijstEnum in the OpenAPI spec for the full list.
  */
@@ -29,7 +29,7 @@ class CodelijstenEndpoint extends Endpoint
 
         $response = $this->handleResponse(
             $this->httpClient->get(
-                sprintf('api/InkijkAPI/v1/codelijsten/%s', $codelijst),
+                sprintf('InkijkAPI/v1/codelijsten/%s', $codelijst),
                 $this->buildRequestOptions()
             )
         );

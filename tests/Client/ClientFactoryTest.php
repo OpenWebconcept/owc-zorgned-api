@@ -3,6 +3,7 @@
 use OWC\Api\ZorgNed\Credentials;
 use OWC\Api\ZorgNed\Client\ClientFactory;
 use OWC\Api\ZorgNed\Http\Curl\CurlRequestClient;
+use OWC\Api\ZorgNed\Http\RequestOptions;
 use OWC\Api\ZorgNed\Tests\Fakes\FakeRequestClient;
 
 it('defaults to the WordPress-free CurlRequestClient when no transport is given', function () {
@@ -43,4 +44,33 @@ it('does not configure certificates when only one of the pair is set', function 
     ClientFactory::make( $credentials, 'https://tenant.zorgned.nl/webservices/api', $httpClient );
 
     expect( $httpClient->sslCertificates )->toBeNull();
+} );
+
+it('applies the base URI and JSON headers to a transport that is passed in', function () {
+    $httpClient = new FakeRequestClient();
+
+    ClientFactory::make( new Credentials(), 'https://tenant.zorgned.nl/webservices/api/', $httpClient );
+
+    $options = $httpClient->getRequestOptions();
+
+    expect( $options->get( 'base_uri' ) )->toBe( 'https://tenant.zorgned.nl/webservices/api' )
+        ->and( $options->get( 'timeout' ) )->toBe( 15 )
+        ->and( $options->getHeader( 'Content-Type' ) )->toBe( 'application/json' )
+        ->and( $options->getHeader( 'Accept' ) )->toBe( 'application/json' );
+} );
+
+it('keeps options already set on a transport that is passed in', function () {
+    $httpClient = new FakeRequestClient( new RequestOptions( array(
+        'timeout' => 30,
+        'headers' => array( 'Accept' => 'application/hal+json' ),
+    ) ) );
+
+    ClientFactory::make( new Credentials(), 'https://tenant.zorgned.nl/webservices/api', $httpClient );
+
+    $options = $httpClient->getRequestOptions();
+
+    expect( $options->get( 'base_uri' ) )->toBe( 'https://tenant.zorgned.nl/webservices/api' )
+        ->and( $options->get( 'timeout' ) )->toBe( 30 )
+        ->and( $options->getHeader( 'Accept' ) )->toBe( 'application/hal+json' )
+        ->and( $options->getHeader( 'Content-Type' ) )->toBe( 'application/json' );
 } );

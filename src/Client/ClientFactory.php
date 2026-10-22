@@ -31,14 +31,26 @@ class ClientFactory
         string $baseUrl,
         ?RequestClientInterface $httpClient = null
     ): InkijkClient {
-        $httpClient ??= new CurlRequestClient(new RequestOptions([
+        $defaults = [
             'base_uri' => rtrim($baseUrl, '/'),
             'timeout' => 15,
             'headers' => [
                 'Content-Type' => 'application/json',
                 'Accept' => 'application/json',
             ],
-        ]));
+        ];
+
+        if (null === $httpClient) {
+            $httpClient = new CurlRequestClient(new RequestOptions($defaults));
+        } else {
+            // A transport passed in (e.g. the WordPressRequestClient) needs the same
+            // defaults, otherwise requests go out without base URI and JSON headers.
+            // Options already set on the transport take precedence.
+            $httpClient->setRequestOptions(new RequestOptions(array_replace_recursive(
+                $defaults,
+                $httpClient->getRequestOptions()->toArray()
+            )));
+        }
 
         if ($credentials->hasCertificates()) {
             $httpClient->addSslCertificates(new SslCertificatesStore(

@@ -16,7 +16,7 @@ it('maps the regeling codelijst into Regeling DTOs', function () {
     expect($regelingen)->toHaveCount(2)
         ->and($regelingen[0]->identificatie)->toBe('WMO');
 
-    expect($httpClient->calls[0]['url'])->toBe('api/InkijkAPI/v1/codelijsten/regeling');
+    expect($httpClient->calls[0]['url'])->toBe('InkijkAPI/v1/codelijsten/regeling');
 });
 
 it('rejects an unknown codelijst name', function () {

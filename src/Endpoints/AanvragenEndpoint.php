@@ -8,13 +8,13 @@ use OWC\Api\ZorgNed\DTO\Aanvraag;
 use OWC\Api\ZorgNed\Request\AanvragenRequest;
 
 /**
- * POST /api/InkijkAPI/v1/aanvragen - the "klantbeeld" endpoint: aanvragen
+ * POST {base URL}/InkijkAPI/v1/aanvragen - the "klantbeeld" endpoint: aanvragen
  * including their beschikking, beschikte producten, toegewezen producten,
  * toewijzingen and documenten.
  */
 class AanvragenEndpoint extends Endpoint
 {
-    private const URI = 'api/InkijkAPI/v1/aanvragen';
+    private const URI = 'InkijkAPI/v1/aanvragen';
 
     /** @return Aanvraag[] */
     public function forPerson(AanvragenRequest $request): array

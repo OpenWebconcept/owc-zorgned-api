@@ -34,7 +34,7 @@ class SettingsProvider
 
         $options->add_field([
             'name' => 'Basis URL',
-            'desc' => "Bijvoorbeeld: https://<tenant>.zorgned.nl/webservices/api. Zonder een pad zoals '/api/InkijkAPI/v1'.",
+            'desc' => "Bijvoorbeeld: https://<tenant>.zorgned.nl/webservices/api. Zonder een pad zoals '/InkijkAPI/v1'.",
             'attributes' => ['placeholder' => 'https://website.nl'],
             'protocols' => ['https', 'http'],
             'id' => 'zorgned-base-url',
