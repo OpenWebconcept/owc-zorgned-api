@@ -6,6 +6,7 @@ namespace OWC\Api\ZorgNed\Client;
 
 use OWC\Api\ZorgNed\Endpoints\AanvragenEndpoint;
 use OWC\Api\ZorgNed\Endpoints\CodelijstenEndpoint;
+use OWC\Api\ZorgNed\Endpoints\DocumentenEndpoint;
 use OWC\Api\ZorgNed\Http\RequestClientInterface;
 
 /**
@@ -19,6 +20,7 @@ class InkijkClient implements ClientInterface
 {
     protected ?AanvragenEndpoint $aanvragenEndpoint = null;
     protected ?CodelijstenEndpoint $codelijstenEndpoint = null;
+    protected ?DocumentenEndpoint $documentenEndpoint = null;
 
     public function __construct(
         protected RequestClientInterface $httpClient,
@@ -44,5 +46,10 @@ class InkijkClient implements ClientInterface
     public function codelijsten(): CodelijstenEndpoint
     {
         return $this->codelijstenEndpoint ??= new CodelijstenEndpoint($this);
+    }
+
+    public function documenten(): DocumentenEndpoint
+    {
+        return $this->documentenEndpoint ??= new DocumentenEndpoint($this);
     }
 }
