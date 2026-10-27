@@ -43,7 +43,10 @@ it('returns an empty array when _embedded is absent', function () {
 });
 
 it('throws UnauthorizedError on a 401 response', function () {
-    [$client] = makeClientWithResponse(401, 'Unauthorized - Geen toegang (geen certificaat, gebruiker onbekend, geen rechten)');
+    [$client] = makeClientWithResponse(
+        401,
+        'Unauthorized - Geen toegang (geen certificaat, gebruiker onbekend, geen rechten)'
+    );
 
     $client->aanvragen()->forPerson(new AanvragenRequest('123456789', '0344'));
 })->throws(UnauthorizedError::class);

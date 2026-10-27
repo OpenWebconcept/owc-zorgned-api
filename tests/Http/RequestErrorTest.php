@@ -5,7 +5,11 @@ use OWC\Api\ZorgNed\Http\Errors\ForbiddenError;
 use OWC\Api\ZorgNed\Http\Errors\UnauthorizedError;
 
 it('uses the response body as the message when present', function () {
-    $response = new Response([], ['code' => 401], 'Unauthorized - Geen toegang (geen certificaat, gebruiker onbekend, geen rechten)');
+    $response = new Response(
+        [],
+        ['code' => 401],
+        'Unauthorized - Geen toegang (geen certificaat, gebruiker onbekend, geen rechten)'
+    );
 
     $error = UnauthorizedError::fromResponse($response);
 

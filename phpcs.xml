@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<ruleset name="ZorgNedAPI">
+	<!-- Exclude some folders such as third-party code -->
+	<exclude-pattern>.github/*</exclude-pattern>
+	<exclude-pattern>vendor/*</exclude-pattern>
+
+	<!-- Parallel processing for faster results, check up to 8 files simultaneously -->
+	<arg name="parallel" value="8" />
+
+	<!-- Show results with colors -->
+	<arg name="colors" />
+
+	<!-- Scan only PHP files in this directory and its subdirectories -->
+	<file>.</file>
+	<arg name="extensions" value="php" />
+
+	<!-- Whenever possible, cache the scan results and re-use those for unchanged files on the next scan -->
+	<arg name="cache" />
+
+	<!-- Strip the file paths down to the relevant bit -->
+	<arg name="basepath" value="./" />
+
+	<!-- Show sniff codes in all reports -->
+	<arg value="ps" />
+
+	<rule ref="PSR12" />
+
+	<!--
+		Pest test files always mix symbol declarations (helpers, WordPress stubs)
+		with side effects (it(), uses()), so this sniff does not apply to tests.
+	-->
+	<rule ref="PSR1.Files.SideEffects.FoundWithSymbols">
+		<exclude-pattern>tests/*</exclude-pattern>
+	</rule>
+</ruleset>

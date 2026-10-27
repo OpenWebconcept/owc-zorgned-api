@@ -1,9 +1,9 @@
 <?php
 
+use OWC\Api\ZorgNed\WordPress\SettingsProvider;
+
 use function OWC\Api\ZorgNed\zorgnedSetting;
 use function OWC\Api\ZorgNed\zorgnedApiClient;
-
-use OWC\Api\ZorgNed\WordPress\SettingsProvider;
 
 beforeEach(function () {
     $GLOBALS['__owc_zorgned_options'] = [];

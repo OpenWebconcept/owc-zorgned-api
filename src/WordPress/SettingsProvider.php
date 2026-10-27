@@ -34,7 +34,8 @@ class SettingsProvider
 
         $options->add_field([
             'name' => 'Basis URL',
-            'desc' => "Bijvoorbeeld: https://<tenant>.zorgned.nl/webservices/api. Zonder een pad zoals '/InkijkAPI/v1'.",
+            'desc' => 'Bijvoorbeeld: https://<tenant>.zorgned.nl/webservices/api. '
+                . "Zonder een pad zoals '/InkijkAPI/v1'.",
             'attributes' => ['placeholder' => 'https://website.nl'],
             'protocols' => ['https', 'http'],
             'id' => 'zorgned-base-url',
@@ -50,7 +51,9 @@ class SettingsProvider
 
         $options->add_field([
             'name' => 'Wmo regeling identificatie',
-            'desc' => "De identificatie (niet de omschrijving) van de regeling die in ZorgNed 'Wmo' vertegenwoordigt voor deze gemeente. Dit is geen vaste waarde: zoek deze per gemeente op via het codelijsten-endpoint (regeling). Laat leeg om Wmo-filtering (nog) niet toe te passen.",
+            'desc' => "De identificatie (niet de omschrijving) van de regeling die in ZorgNed 'Wmo' "
+                . 'vertegenwoordigt voor deze gemeente. Dit is geen vaste waarde: zoek deze per gemeente op '
+                . 'via het codelijsten-endpoint (regeling). Laat leeg om Wmo-filtering (nog) niet toe te passen.',
             'id' => 'zorgned-wmo-regeling-identificatie',
             'type' => 'text',
         ]);
