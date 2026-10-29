@@ -19,3 +19,7 @@ it('rejects an invalid burgerservicenummer', function () {
 it('rejects an invalid gemeentecode', function () {
     new AanvragenRequest('123456789', 'abcd');
 })->throws(InvalidArgumentException::class);
+
+it('pads an 8-digit burgerservicenummer in the payload', function () {
+    expect((new AanvragenRequest('12345678', '0344'))->toArray()['burgerservicenummer'])->toBe('012345678');
+});
