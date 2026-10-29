@@ -4,21 +4,20 @@ declare(strict_types=1);
 
 namespace OWC\Api\ZorgNed\Request;
 
-use InvalidArgumentException;
+use OWC\Api\ZorgNed\Support\Burgerservicenummer;
+use OWC\Api\ZorgNed\Support\Gemeentecode;
 
 final class DocumentenRequest
 {
+    public readonly string $burgerservicenummer;
+
     public function __construct(
-        public readonly string $burgerservicenummer,
+        string $burgerservicenummer,
         public readonly string $gemeentecode
     ) {
-        if (1 !== preg_match('/^\d{8,9}$/', $burgerservicenummer)) {
-            throw new InvalidArgumentException('burgerservicenummer must be 8 or 9 digits.');
-        }
+        $this->burgerservicenummer = Burgerservicenummer::normalize($burgerservicenummer);
 
-        if (1 !== preg_match('/^\d{4}$/', $gemeentecode)) {
-            throw new InvalidArgumentException('gemeentecode must be a 4-digit CBS code.');
-        }
+        Gemeentecode::assertValid($gemeentecode);
     }
 
     /** @return array<string, string> */

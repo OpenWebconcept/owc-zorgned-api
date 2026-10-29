@@ -37,6 +37,9 @@ class DocumentenEndpoint extends Endpoint
         );
     }
 
+    /**
+     * @throws \JsonException
+     */
     public function get(DocumentRequest $request): Document
     {
         $response = $this->handleResponse(
