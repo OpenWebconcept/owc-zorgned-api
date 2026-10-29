@@ -6,6 +6,7 @@ namespace OWC\Api\ZorgNed\DTO;
 
 use OWC\Api\ZorgNed\Enum\ResultaatEnum;
 use OWC\Api\ZorgNed\Support\CodeOmschrijving;
+use OWC\Api\ZorgNed\Support\EnumValue;
 
 final class BeschiktProduct
 {
@@ -15,7 +16,8 @@ final class BeschiktProduct
         public readonly ?ResultaatEnum $resultaat = null,
         public readonly ?string $externeIdentificatie = null,
         public readonly ?CodeOmschrijving $productCategorie = null,
-        public readonly ?ToegewezenProduct $toegewezenProduct = null
+        public readonly ?ToegewezenProduct $toegewezenProduct = null,
+        public readonly ?string $resultaatCode = null
     ) {
     }
 
@@ -25,10 +27,11 @@ final class BeschiktProduct
         return new self(
             (string) ($data['identificatie'] ?? ''),
             Product::fromArray($data['product'] ?? []),
-            isset($data['resultaat']) ? ResultaatEnum::tryFrom((string) $data['resultaat']) : null,
+            EnumValue::tryFrom(ResultaatEnum::class, $data['resultaat'] ?? null, 'resultaat'),
             $data['externe_identificatie'] ?? null,
             isset($data['productCategorie']) ? CodeOmschrijving::fromArray($data['productCategorie']) : null,
-            isset($data['toegewezenProduct']) ? ToegewezenProduct::fromArray($data['toegewezenProduct']) : null
+            isset($data['toegewezenProduct']) ? ToegewezenProduct::fromArray($data['toegewezenProduct']) : null,
+            EnumValue::code($data['resultaat'] ?? null)
         );
     }
 }
