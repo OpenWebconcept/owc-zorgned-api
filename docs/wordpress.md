@@ -5,8 +5,8 @@ the ZorgNed connection (base URL, mTLS certificates, gemeentecode, Wmo
 "regeling" identificatie) can be configured by filling in some fields,
 without writing any code.
 
-Nothing about this integration is required to use the package - see
-[Without WordPress](#without-wordpress) below.
+Nothing about this integration is required to use the package - see the
+[README](../README.md) for plain PHP usage.
 
 ## Setup
 
@@ -58,22 +58,3 @@ use function OWC\Api\ZorgNed\zorgnedSetting;
 
 $gemeentecode = (string) zorgnedSetting('zorgned-gemeentecode');
 ```
-
-## Without WordPress
-
-None of the code above is required to use this package.
-`OWC\Api\ZorgNed\Client\ClientFactory::make()` builds a client using a plain,
-dependency-free `CurlRequestClient` by default - no WordPress function is
-called:
-
-```php
-use OWC\Api\ZorgNed\Credentials;
-use OWC\Api\ZorgNed\Client\ClientFactory;
-
-$client = ClientFactory::make(new Credentials(), 'https://tenant.zorgned.nl/webservices/api');
-```
-
-Pass your own `OWC\Api\ZorgNed\Http\RequestClientInterface` implementation as
-the third argument to use a different HTTP transport instead (Guzzle, for
-example - or WordPress's own `WordPressRequestClient`, which is what
-`WordPress\ClientProvider` does internally).
